@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registrar sono — Agenda de Sono</title>
+    <link rel="stylesheet" href="/assets/vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body data-page="record">
+<div id="app-nav"></div>
+<main class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="mb-3">
+                <h1 class="mb-1">Registrar sono realizado</h1>
+                <p class="muted mb-0">Informe data e hora de início e fim. O fim pode ocorrer no dia seguinte.</p>
+            </div>
+            <section class="card card-agenda">
+                <div class="card-body p-4">
+                    <form id="record-form" novalidate>
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <label class="form-label" for="record-start">Comecei a dormir</label>
+                                <input class="form-control" id="record-start" name="inicio_em" type="datetime-local" required>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label" for="record-end">Acordei</label>
+                                <input class="form-control" id="record-end" name="fim_em" type="datetime-local" required>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <label class="form-label" for="record-quality">Qualidade (opcional)</label>
+                            <select class="form-select" id="record-quality" name="qualidade">
+                                <option value="">Sem avaliação</option>
+                                <option value="1">1 — Muito ruim</option>
+                                <option value="2">2 — Ruim</option>
+                                <option value="3">3 — Regular</option>
+                                <option value="4">4 — Boa</option>
+                                <option value="5">5 — Muito boa</option>
+                            </select>
+                        </div>
+                        <div class="mt-3">
+                            <label class="form-label" for="record-note">Observação (opcional)</label>
+                            <textarea class="form-control" id="record-note" name="observacao" rows="3" maxlength="2000"></textarea>
+                        </div>
+                        <button class="btn btn-primary mt-3" type="submit">Salvar registro</button>
+                        <a class="btn btn-link mt-3" href="/history">Ver histórico</a>
+                    </form>
+                </div>
+            </section>
+            <p class="muted small mt-3">Duração máxima: 24 horas. Os registros são pessoais e não substituem avaliação clínica.</p>
+        </div>
+    </div>
+</main>
+<footer class="app-footer">Agenda de Sono · seus dados de sono são pessoais</footer>
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container"></div>
+<script src="/assets/vendor/jquery/jquery.min.js"></script>
+<script src="/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/components.js"></script>
+<script src="/assets/js/validation.js"></script>
+<script src="/assets/js/ui.js"></script>
+<script src="/assets/js/record.js"></script>
+</body>
+</html>

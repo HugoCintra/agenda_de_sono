@@ -1,0 +1,1 @@
+{"at":"2026-12-16 18:35:03","level":"ERROR","message":"Exceção não tratada.","context":{"message":"SQLSTATE[HY000] [1045] Access denied for user 'root'@'localhost' (using password: YES)","file":"C:\\xampp\\htdocs\\agenda_de_sono\\database\\create-local-db.php","line":7,"path":"/"}}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administração — Agenda de Sono</title>
+    <link rel="stylesheet" href="/assets/vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body data-page="admin">
+<div id="app-nav"></div>
+<main class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+        <div>
+            <h1 class="mb-1">Painel administrativo</h1>
+            <p class="muted mb-0">Visão geral e recomendações de higiene do sono.</p>
+        </div>
+        <a class="btn btn-outline-secondary" href="/admin/users">Gerenciar usuários</a>
+    </div>
+
+    <div class="row g-3" id="stats">
+        <div class="col-12"><div class="card card-agenda"><div class="card-body empty-state">Carregando estatísticas…</div></div></div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-lg-5">
+            <section class="card card-agenda h-100">
+                <div class="card-body">
+                    <h2 class="h5 mb-3" id="recommendation-form-title">Nova recomendação</h2>
+                    <form id="recommendation-form" novalidate>
+                        <input type="hidden" id="recommendation-id">
+                        <div class="mb-3">
+                            <label class="form-label" for="recommendation-title">Título</label>
+                            <input class="form-control" id="recommendation-title" name="titulo" type="text" maxlength="160" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="recommendation-body">Conteúdo</label>
+                            <textarea class="form-control" id="recommendation-body" name="conteudo" rows="5" maxlength="5000" required></textarea>
+                        </div>
+                        <button class="btn btn-primary" type="submit" id="recommendation-submit">Cadastrar recomendação</button>
+                        <button class="btn btn-outline-secondary d-none" type="button" id="recommendation-cancel">Cancelar edição</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+        <div class="col-lg-7">
+            <section class="card card-agenda h-100">
+                <div class="card-body">
+                    <h2 class="h5 mb-3">Recomendações cadastradas</h2>
+                    <div id="recommendations-list"><p class="muted mb-0">Carregando…</p></div>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+<footer class="app-footer">Agenda de Sono · seus dados de sono são pessoais</footer>
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container"></div>
+<script src="/assets/vendor/jquery/jquery.min.js"></script>
+<script src="/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/components.js"></script>
+<script src="/assets/js/validation.js"></script>
+<script src="/assets/js/ui.js"></script>
+<script src="/assets/js/admin.js"></script>
+</body>
+</html>

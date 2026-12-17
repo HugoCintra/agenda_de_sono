@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agenda semanal — Agenda de Sono</title>
+    <link rel="stylesheet" href="/assets/vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body data-page="agenda">
+<div id="app-nav"></div>
+<main class="container py-4">
+    <div class="toolbar mb-3">
+        <h1 class="mb-0">Agenda semanal</h1>
+        <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-outline-secondary btn-sm" type="button" id="prev-week" aria-label="Semana anterior">← Anterior</button>
+            <span class="week-label" id="week-label">Carregando…</span>
+            <button class="btn btn-outline-secondary btn-sm" type="button" id="next-week" aria-label="Próxima semana">Próxima →</button>
+        </div>
+    </div>
+
+    <div class="row g-2 week-grid" id="week-grid">
+        <div class="col-12"><div class="card card-agenda"><div class="card-body empty-state">Carregando agenda…</div></div></div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-lg-6">
+            <section class="card card-agenda h-100">
+                <div class="card-body">
+                    <h2 class="h5 mb-3">Novo padrão semanal</h2>
+                    <form id="plan-form" novalidate>
+                        <div class="row g-2">
+                            <div class="col-sm-6">
+                                <label class="form-label" for="plan-bed">Hora de dormir</label>
+                                <input class="form-control" id="plan-bed" name="hora_dormir" type="time" required>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label" for="plan-wake">Hora de acordar</label>
+                                <input class="form-control" id="plan-wake" name="hora_acordar" type="time" required>
+                            </div>
+                        </div>
+                        <fieldset class="mt-3">
+                            <legend class="form-label fs-6">Aplicar nos dias</legend>
+                            <div id="plan-days">
+                                <label class="check-day"><input class="form-check-input" type="checkbox" name="dias[]" value="1"> Seg</label>
+                                <label class="check-day"><input class="form-check-input" type="checkbox" name="dias[]" value="2"> Ter</label>
+                                <label class="check-day"><input class="form-check-input" type="checkbox" name="dias[]" value="3"> Qua</label>
+                                <label class="check-day"><input class="form-check-input" type="checkbox" name="dias[]" value="4"> Qui</label>
+                                <label class="check-day"><input class="form-check-input" type="checkbox" name="dias[]" value="5"> Sex</label>
+                                <label class="check-day"><input class="form-check-input" type="checkbox" name="dias[]" value="6"> Sáb</label>
+                                <label class="check-day"><input class="form-check-input" type="checkbox" name="dias[]" value="7"> Dom</label>
+                            </div>
+                        </fieldset>
+                        <div class="row g-2 mt-2">
+                            <div class="col-sm-6">
+                                <label class="form-label" for="plan-from">Válido desde (opcional)</label>
+                                <input class="form-control" id="plan-from" name="valido_desde" type="date">
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label" for="plan-to">Válido até (opcional)</label>
+                                <input class="form-control" id="plan-to" name="valido_ate" type="date">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary mt-3" type="submit">Adicionar planejamento</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+        <div class="col-lg-6">
+            <section class="card card-agenda h-100" id="exception-card">
+                <div class="card-body">
+                    <h2 class="h5 mb-3">Exceção para uma data</h2>
+                    <form id="exception-form" novalidate>
+                        <div class="mb-3">
+                            <label class="form-label" for="exception-date">Data</label>
+                            <input class="form-control" id="exception-date" name="data" type="date" required>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" id="exception-cancel" name="cancelar" type="checkbox">
+                            <label class="form-check-label" for="exception-cancel">Cancelar o planejamento nessa data</label>
+                        </div>
+                        <div class="row g-2" id="exception-times">
+                            <div class="col-sm-6">
+                                <label class="form-label" for="exception-bed">Dormir</label>
+                                <input class="form-control" id="exception-bed" name="hora_dormir" type="time">
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label" for="exception-wake">Acordar</label>
+                                <input class="form-control" id="exception-wake" name="hora_acordar" type="time">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary mt-3" type="submit">Salvar exceção</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <section class="card card-agenda mt-4">
+        <div class="card-body">
+            <h2 class="h5 mb-3">Padrões cadastrados</h2>
+            <div id="plans-list"><p class="muted mb-0">Carregando…</p></div>
+        </div>
+    </section>
+</main>
+<footer class="app-footer">Agenda de Sono · seus dados de sono são pessoais</footer>
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container"></div>
+<script src="/assets/vendor/jquery/jquery.min.js"></script>
+<script src="/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/components.js"></script>
+<script src="/assets/js/validation.js"></script>
+<script src="/assets/js/ui.js"></script>
+<script src="/assets/js/agenda.js"></script>
+</body>
+</html>

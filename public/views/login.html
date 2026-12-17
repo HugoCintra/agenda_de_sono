@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entrar — Agenda de Sono</title>
+    <link rel="stylesheet" href="/assets/vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body data-page="login">
+<div id="app-nav"></div>
+<main class="container auth-wrapper">
+    <section class="card card-agenda auth-card">
+        <div class="card-body p-4 p-md-5">
+            <div class="auth-brand">
+                <div class="mark" aria-hidden="true">☾</div>
+                <h1 class="h3 mb-1">Agenda de Sono</h1>
+                <p class="muted mb-0">Entre para acompanhar sua rotina de sono.</p>
+            </div>
+            <form id="login-form" novalidate>
+                <div class="mb-3">
+                    <label class="form-label" for="login-email">E-mail</label>
+                    <input class="form-control" id="login-email" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="login-password">Senha</label>
+                    <input class="form-control" id="login-password" name="password" type="password" autocomplete="current-password" required>
+                </div>
+                <button class="btn btn-primary w-100" type="submit">Entrar</button>
+            </form>
+            <p class="text-center mt-3 mb-0 muted">Ainda não tem conta? <a href="/register">Criar conta</a></p>
+        </div>
+    </section>
+</main>
+<footer class="app-footer">Agenda de Sono · seus dados de sono são pessoais</footer>
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container"></div>
+<script src="/assets/vendor/jquery/jquery.min.js"></script>
+<script src="/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/components.js"></script>
+<script src="/assets/js/validation.js"></script>
+<script src="/assets/js/ui.js"></script>
+<script src="/assets/js/auth.js"></script>
+</body>
+</html>

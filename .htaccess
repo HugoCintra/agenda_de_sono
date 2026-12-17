@@ -1,0 +1,22 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Bloqueia o acesso direto a arquivos internos.
+    RewriteRule ^(app|database|tests)(/|$) - [F,L]
+
+    # Bloqueia URLs diretas que exponham o prefixo fÃ­sico /public/.
+    RewriteCond %{THE_REQUEST} \s/+public(?:/|\s) [NC]
+    RewriteRule ^public(/|$) - [F,L]
+
+    # Já está em public/: não reescreve novamente.
+    RewriteRule ^public/ - [L]
+
+    # Encaminha tudo para o document root público.
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

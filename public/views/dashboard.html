@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard — Agenda de Sono</title>
+    <link rel="stylesheet" href="/assets/vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body data-page="dashboard">
+<div id="app-nav"></div>
+<main class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+        <div>
+            <h1 class="mb-1">Olá, <span id="user-name">…</span></h1>
+            <p class="muted mb-0" id="today-label">Carregando seu resumo…</p>
+        </div>
+        <a class="btn btn-primary" href="/record">Registrar sono</a>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <section class="card card-agenda h-100">
+                <div class="card-body">
+                    <h2 class="h6 text-uppercase text-secondary mb-3">Planejamento de hoje</h2>
+                    <div id="plan-content"><p class="muted mb-0">Carregando…</p></div>
+                    <a class="btn btn-link px-0 mt-2" href="/agenda">Abrir agenda</a>
+                </div>
+            </section>
+        </div>
+        <div class="col-md-4">
+            <section class="card card-agenda h-100">
+                <div class="card-body">
+                    <h2 class="h6 text-uppercase text-secondary mb-3">Último registro</h2>
+                    <div id="last-record-content"><p class="muted mb-0">Carregando…</p></div>
+                    <a class="btn btn-link px-0 mt-2" href="/record">Registrar sono</a>
+                </div>
+            </section>
+        </div>
+        <div class="col-md-4">
+            <section class="card card-agenda h-100">
+                <div class="card-body">
+                    <h2 class="h6 text-uppercase text-secondary mb-3">Média recente</h2>
+                    <div id="average-content"><p class="muted mb-0">Carregando…</p></div>
+                    <a class="btn btn-link px-0 mt-2" href="/history">Ver histórico</a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <section class="card card-agenda mt-4" id="recommendations-card" hidden>
+        <div class="card-body">
+            <h2 class="h5 mb-3">Recomendações de higiene do sono</h2>
+            <div id="recommendations"></div>
+        </div>
+    </section>
+
+    <p class="muted small mt-4 mb-0">Os registros descrevem os horários informados; não são medições clínicas.</p>
+</main>
+<footer class="app-footer">Agenda de Sono · seus dados de sono são pessoais</footer>
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container"></div>
+<script src="/assets/vendor/jquery/jquery.min.js"></script>
+<script src="/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/components.js"></script>
+<script src="/assets/js/validation.js"></script>
+<script src="/assets/js/ui.js"></script>
+<script src="/assets/js/dashboard.js"></script>
+</body>
+</html>

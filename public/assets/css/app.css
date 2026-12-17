@@ -1,0 +1,348 @@
+:root {
+    --agenda-ink: #183b4a;
+    --agenda-accent: #176b68;
+    --agenda-accent-dark: #0f4f4d;
+    --agenda-line: #dce5e8;
+    --agenda-bg: #f4f7f8;
+    --bs-primary: #176b68;
+    --bs-primary-rgb: 23, 107, 104;
+    --bs-link-color: #176b68;
+    --bs-link-hover-color: #0f4f4d;
+    --bs-body-bg: #f4f7f8;
+    --bs-body-color: #202b37;
+    --bs-border-color: #dce5e8;
+    --bs-border-radius: .65rem;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--agenda-bg);
+    color: #202b37;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5 {
+    color: var(--agenda-ink);
+    font-weight: 750;
+    letter-spacing: -.01em;
+}
+
+h1 {
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+}
+
+a {
+    color: var(--agenda-accent);
+}
+
+a:hover {
+    color: var(--agenda-accent-dark);
+}
+
+.navbar-agenda {
+    background: #fff;
+    border-bottom: 1px solid var(--agenda-line);
+}
+
+.navbar-agenda .navbar-brand {
+    color: var(--agenda-ink) !important;
+    font-weight: 800;
+    letter-spacing: -.02em;
+}
+
+.navbar-agenda .nav-link {
+    color: #3b515b;
+    font-weight: 600;
+    border-radius: .5rem;
+    padding: .45rem .75rem;
+}
+
+.navbar-agenda .nav-link:hover {
+    background: #eef4f4;
+    color: var(--agenda-accent);
+}
+
+.navbar-agenda .nav-link.active {
+    background: #e4f1f0;
+    color: var(--agenda-accent) !important;
+}
+
+.navbar-agenda .navbar-text {
+    color: #536770;
+}
+
+.card-agenda {
+    background: #fff;
+    border: 1px solid var(--agenda-line);
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(20, 44, 56, .03);
+}
+
+.card-agenda .card-header {
+    background: transparent;
+    border-bottom: 1px solid var(--agenda-line);
+    font-weight: 700;
+    color: var(--agenda-ink);
+}
+
+.auth-wrapper {
+    min-height: calc(100vh - 120px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 0;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+}
+
+.auth-brand {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.auth-brand .mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: #e4f1f0;
+    color: var(--agenda-accent);
+    font-size: 1.5rem;
+    margin-bottom: .5rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--agenda-accent);
+    box-shadow: 0 0 0 .2rem rgba(23, 107, 104, .15);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--agenda-accent);
+    --bs-btn-border-color: var(--agenda-accent);
+    --bs-btn-hover-bg: var(--agenda-accent-dark);
+    --bs-btn-hover-border-color: var(--agenda-accent-dark);
+    --bs-btn-active-bg: var(--agenda-accent-dark);
+    --bs-btn-active-border-color: var(--agenda-accent-dark);
+    --bs-btn-disabled-bg: #7fa9a7;
+    --bs-btn-disabled-border-color: #7fa9a7;
+    font-weight: 700;
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: #3b515b;
+    --bs-btn-border-color: #b9c8cd;
+    --bs-btn-hover-bg: #eef4f4;
+    --bs-btn-hover-color: var(--agenda-ink);
+    --bs-btn-hover-border-color: #b9c8cd;
+}
+
+.btn-link {
+    color: var(--agenda-accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-link:hover {
+    color: var(--agenda-accent-dark);
+    text-decoration: underline;
+}
+
+.btn-danger-soft {
+    color: #a33636;
+    border: 1px solid #e9c4c4;
+    background: #fff;
+}
+
+.btn-danger-soft:hover {
+    color: #fff;
+    background: #a33636;
+    border-color: #a33636;
+}
+
+.week-grid .day-card {
+    height: 100%;
+    min-height: 150px;
+}
+
+.day-card.is-exception {
+    border-color: #e7c98a;
+    background: #fffdf7;
+}
+
+.day-card.is-cancelled {
+    border-color: #e9c4c4;
+    background: #fffafa;
+}
+
+.day-card .day-name {
+    font-size: .82rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: #536770;
+    font-weight: 700;
+}
+
+.day-card .day-date {
+    font-size: 1.15rem;
+    font-weight: 750;
+    color: var(--agenda-ink);
+}
+
+.plan-time {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--agenda-ink);
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--agenda-ink);
+    line-height: 1;
+}
+
+.stat-label {
+    color: #536770;
+    font-size: .9rem;
+}
+
+.muted {
+    color: #536770;
+}
+
+.recommendation {
+    border-top: 1px solid var(--agenda-line);
+    padding-top: 1rem;
+    margin-top: 1rem;
+}
+
+.recommendation:first-child {
+    border-top: 0;
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.record-item {
+    border: 1px solid var(--agenda-line);
+    border-radius: 12px;
+    padding: 1rem;
+    background: #fff;
+    height: 100%;
+}
+
+.record-item h3 {
+    font-size: 1.05rem;
+    margin-bottom: .35rem;
+}
+
+.badge-soft {
+    background: #e4f1f0;
+    color: var(--agenda-accent-dark);
+    font-weight: 700;
+}
+
+.badge-soft-warning {
+    background: #fdf3dd;
+    color: #8a5a00;
+    font-weight: 700;
+}
+
+.badge-soft-danger {
+    background: #fce9e8;
+    color: #8b2723;
+    font-weight: 700;
+}
+
+.check-day {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    margin-right: 1rem;
+    margin-bottom: .35rem;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+}
+
+.week-label {
+    font-weight: 750;
+    color: var(--agenda-ink);
+}
+
+.table-agenda th {
+    color: #536770;
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-weight: 700;
+}
+
+.table-agenda td {
+    vertical-align: middle;
+}
+
+.empty-state {
+    text-align: center;
+    color: #536770;
+    padding: 2rem 1rem;
+}
+
+.empty-state .icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: .5rem;
+}
+
+.toast-container {
+    z-index: 1090;
+}
+
+.toast {
+    border: 0;
+    box-shadow: 0 8px 24px rgba(20, 44, 56, .16);
+}
+
+.form-label {
+    font-weight: 650;
+    color: var(--agenda-ink);
+}
+
+.form-text {
+    color: #536770;
+}
+
+footer.app-footer {
+    color: #6b7f87;
+    font-size: .85rem;
+    padding: 2rem 0;
+    text-align: center;
+}
+
+@media (max-width: 575.98px) {
+    .navbar-agenda .navbar-nav {
+        padding-top: .5rem;
+    }
+
+    .toolbar {
+        align-items: stretch;
+    }
+
+    .toolbar .btn {
+        flex: 1;
+    }
+}

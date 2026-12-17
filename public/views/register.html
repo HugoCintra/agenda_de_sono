@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Criar conta — Agenda de Sono</title>
+    <link rel="stylesheet" href="/assets/vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body data-page="register">
+<div id="app-nav"></div>
+<main class="container auth-wrapper">
+    <section class="card card-agenda auth-card">
+        <div class="card-body p-4 p-md-5">
+            <div class="auth-brand">
+                <div class="mark" aria-hidden="true">☾</div>
+                <h1 class="h3 mb-1">Criar conta</h1>
+                <p class="muted mb-0">Comece a organizar sua rotina de sono.</p>
+            </div>
+            <form id="register-form" novalidate>
+                <div class="mb-3">
+                    <label class="form-label" for="register-name">Nome</label>
+                    <input class="form-control" id="register-name" name="nome" type="text" autocomplete="name" maxlength="120" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="register-email">E-mail</label>
+                    <input class="form-control" id="register-email" name="email" type="email" autocomplete="email" maxlength="190" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="register-password">Senha</label>
+                    <input class="form-control" id="register-password" name="password" type="password" autocomplete="new-password" minlength="10" required>
+                    <div class="form-text">Mínimo de 10 caracteres.</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="register-password-confirm">Confirmar senha</label>
+                    <input class="form-control" id="register-password-confirm" name="password_confirmation" type="password" autocomplete="new-password" minlength="10" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="register-timezone">Fuso horário</label>
+                    <select class="form-select" id="register-timezone" name="fuso_horario">
+                        <option value="America/Sao_Paulo">Brasília (America/Sao_Paulo)</option>
+                        <option value="America/Manaus">Manaus (America/Manaus)</option>
+                        <option value="America/Belem">Belém (America/Belem)</option>
+                        <option value="America/Cuiaba">Cuiabá (America/Cuiaba)</option>
+                        <option value="America/Recife">Recife (America/Recife)</option>
+                        <option value="UTC">UTC</option>
+                    </select>
+                </div>
+                <p class="form-text mb-3">Ao criar a conta, você consente com o tratamento dos seus dados de sono para as finalidades deste sistema. Você pode exportar ou excluir seus dados a qualquer momento em <strong>Perfil</strong>.</p>
+                <button class="btn btn-primary w-100" type="submit">Criar conta</button>
+            </form>
+            <p class="text-center mt-3 mb-0 muted">Já tem conta? <a href="/login">Entrar</a></p>
+        </div>
+    </section>
+</main>
+<footer class="app-footer">Agenda de Sono · seus dados de sono são pessoais</footer>
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container"></div>
+<script src="/assets/vendor/jquery/jquery.min.js"></script>
+<script src="/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/components.js"></script>
+<script src="/assets/js/validation.js"></script>
+<script src="/assets/js/ui.js"></script>
+<script src="/assets/js/auth.js"></script>
+</body>
+</html>
