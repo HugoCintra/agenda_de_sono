@@ -5,21 +5,21 @@ DirectoryIndex index.php
     RewriteEngine On
 
     # Protect application code and data when the project root is public_html.
-    RewriteRule ^(?:app|database|tests)(?:/|$) - [F,END,NC]
+    RewriteRule ^(?:app|database|tests)(?:/|$) - [F,L,NC]
 
     # Do not expose hidden files, except the cPanel ACME challenge directory.
-    RewriteRule ^\.(?!well-known(?:/|$)) - [F,END]
+    RewriteRule ^\.(?!well-known(?:/|$)) - [F,L]
 
     # Prevent clients from requesting the physical public/ prefix.
     RewriteCond %{THE_REQUEST} \s/+public(?:/|\s) [NC]
     RewriteRule ^public(?:/|$) - [F,END]
 
     # Avoid rewriting the internally mapped public path a second time.
-    RewriteRule ^public(?:/|$) - [END]
+    RewriteRule ^public(?:/|$) - [L]
 
     # Serve the application through public/index.php; its own .htaccess
     # serves existing assets and sends API/page routes to the front controller.
-    RewriteRule ^(.*)$ public/$1 [END]
+    RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>
 
 <FilesMatch "^\.">
